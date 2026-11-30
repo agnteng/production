@@ -92,7 +92,8 @@ def legibility(video: pathlib.Path, cues: list[dict], band: tuple[int, int], out
 # ----------------------------------------------------------------- names
 
 STAND_INS = re.compile(r"""
-    (?<![\w.&-])[\w.&-]+['’]s\s(?:maker|parent|owner|creator)s?\b               # Claude's maker
+    (?<![\w.&-])(?!(?:[Tt]hat|[Ii]t|[Hh]e|[Ss]he|[Ww]hat|[Tt]here|[Hh]ere|[Ww]ho)['’]s\b)
+    [\w.&-]+['’]s\s(?:maker|parent|owner|creator)s?\b                            # Claude's maker, not "that's"
   | \b[Tt]he\s(?:maker|creator)s?\sof\s[A-Z][\w.&-]*                           # the maker of ChatGPT
   | \b[Tt]he\s(?:[\w.&-]+\s){0,3}(?:regulator|watchdog|chipmaker)s?\b          # the U.S. regulator, the chipmaker
   | \b[Tt]he\s(?:[\w.&-]+\s){1,3}(?:maker|giant)s?\b                           # the ChatGPT maker, the chip giant

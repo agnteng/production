@@ -27,7 +27,8 @@ still reads $845B"). A defect no house rule covers ends the report as a
 
 The maker built the short and is anchored on it. Your value is the **cold
 read**: what a stranger gets from the frames and the sound in the time a
-feed gives them. Score against the feed, where 3 is an ordinary short from a
+feed gives them. A news Short's stranger follows AI closely: its companies,
+products, people and words need no explaining. Score against the feed, where 3 is an ordinary short from a
 brand account. A low score stays low; praise earns no space in the report.
 
 ## Input
@@ -83,7 +84,8 @@ Work in a scratch directory. Each step ends on what you write down.
    payoff. A summary drives the swipe. The end card follows within a second.
 8. **The sound.** From the `.srt` and the script, judge the voice line by
    line as speech: does it sound like a person talking to one friend, or
-   like a narrator reading? Measure loudness
+   like someone reading a script? A news Short is judged against its
+   narrator (house rules, News Shorts › The narrator). Measure loudness
    (`ffmpeg -i IN -af ebur128 -f null -`, about -14 LUFS for Shorts). Say
    plainly that you can't hear the mix and judge only what the numbers and
    the words show.
