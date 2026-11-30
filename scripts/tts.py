@@ -5,15 +5,14 @@
 """The voice of a news Short, from its script: record, check word for word, speed up.
 
     mise exec -- uv run scripts/tts.py <dir>             script.txt -> voice.mp3 + words.json
-    mise exec -- uv run scripts/tts.py <dir> --speed 1.2
+    mise exec -- uv run scripts/tts.py <dir> --speed 1.1
 
 Reads `<dir>/script.txt`, refused before any take if it stands in for a name or credits an outlet (house rules,
-News Shorts). ElevenLabs
-reads it with the channel's news voice (NEWS_VOICE_ID, ELEVENLABS_API_KEY in the environment or .env). Each take is
-transcribed (OpenRouter) and compared with the script word for word; a take that drops, adds or swaps a word is
-recorded again, up to four times (house rules: the voice says exactly the script). The kept take is sped up (default
-1.2, pitch kept). `words.json` holds the script's words with rough times; news_short.py times them exactly by forced
-alignment of voice.mp3 (ADR 0006).
+News Shorts). ElevenLabs reads it with the channel's news voice (NEWS_VOICE_ID, ELEVENLABS_API_KEY in the
+environment or .env). Each take is transcribed (OpenRouter) and compared with the script word for word; a take that
+drops, adds or swaps a word is recorded again, up to four times (house rules: the voice says exactly the script).
+The kept take is sped up (default 1.07, about 155 words a minute for the news voice; pitch kept). `words.json` holds
+the script's words with rough times; news_short.py times them exactly by forced alignment of voice.mp3 (ADR 0006).
 """
 from __future__ import annotations
 
@@ -47,14 +46,13 @@ def record(text: str) -> bytes:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("dir", type=pathlib.Path)
-    ap.add_argument("--speed", type=float, default=1.2)
+    ap.add_argument("--speed", type=float, default=1.07)
     args = ap.parse_args()
     d = args.dir
     text = " ".join((d / "script.txt").read_text().split())
     if found := short_checks.stand_ins(text):
         die("the script stands in for a name (house rules, News Shorts): " + "; ".join(f'"{s}"' for s in found)
-            + '. Name it and say what or who it is in a clause after the name ("Nvidia, which makes AI chips"), then'
-            + " run this again")
+            + ". Use the name itself, then run this again")
     if found := short_checks.credits(text):
         die("the script credits an outlet (house rules, News Shorts): " + "; ".join(f'"{s}"' for s in found)
             + ". Say who did or said it instead, then run this again")

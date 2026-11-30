@@ -99,22 +99,37 @@ Cut from a meetup talk (`talk-clip` skill):
 
 Built from the week's AI news (`news-short` skill, story in `shorts-writer`):
 
+### The narrator
+
+One narrator voices every news Short: a 26-year-old Dutchman, sharp and witty, telling the story off the top of
+his head, excited about it, to people who follow AI closely. The script is what he would say, never what a
+newsreader would read:
+
+- He talks to the viewer ("you", contractions, "so", "and", "which means") and says what he makes of the news when
+  the facts earn it. A reaction or a joke rides on a fact; it never stands alone.
+- No newsroom phrasing ("in a statement", "announced", "amid", "officials said", "the move comes as"). What is only
+  reported or alleged he still says as such ("reportedly").
+- No AI tics either: no "here's the thing", no "The result? X." reveals, no "let that sink in".
+- His viewers know AI's companies, products, people and words (GPT-6, H100s, evals), so those get no introduction
+  ("Anthropic makes Claude, an AI" is out). Someone from outside AI gets one, in passing ("Brendan Carr, who runs
+  the FCC").
+- Whole sentences, the way he would say them; no headline stingers ("Each one a data center.").
+
+Read like news: "With DeepSeek's guardrails, the rate fell to 12%. The April version was at 1%. The August update
+made it worse." Said like him: "Even with DeepSeek's own guardrails on, it still did it 12% of the time, and the
+April version only did it 1% of the time. So the August update made it worse."
+
 ### The story
 
-- Lead with the most dramatic thing the sources support, said plainly. Sensational, never false.
+- Lead with the most dramatic thing the sources support, the way he would blurt it out. Sensational, never false.
 - The words that carry the hook are spoken within 2 seconds and not restated later.
 - Each beat answers the question the one before it raised; every fact says why it matters. A list of facts is
   not a middle. A story that can't be hooked and threaded is dropped.
 - The viewer is American: no "America's" or "US" in front of a US agency, place or person ("the FCC").
-- Every sentence has a subject and a verb, the way a person says it out loud (not "Each one a data center." or
-  "One working satellite by 2033.").
-- Plain words a stranger gets with no context.
-- Every company, agency, product and public figure is named, and introduced with what it is or who they are, as it
-  bears on the story, in a clause after the name when it first comes up (after the hook, if the hook names it):
-  "Brendan Carr, who chairs the FCC"; "Nvidia, which makes AI chips". Never a description in place of the name ("the
-  regulator", "Claude's maker"), and no empty label ("rival Amazon"). The same name every time, in the voice, on
-  screen and in the title. `tts.py` refuses the stand-ins and labels it knows.
-- One claim per sentence; no pronoun that could point at two things.
+- Every company, agency, product and public figure is named, the same name every time, in the voice, on screen
+  and in the title: never a description in place of the name ("the regulator", "Claude's maker"), and no empty
+  label ("rival Amazon"). `tts.py` refuses the stand-ins and labels it knows.
+- A sentence fits in one breath; no pronoun that could point at two things.
 - A number is the headline figure the sources lead with, in the unit the source counts it in; a ratio is shown as
   it is spoken.
 - A cut quote keeps the clause that makes it matter.
@@ -145,4 +160,4 @@ Built from the week's AI news (`news-short` skill, story in `shorts-writer`):
 
 ### The voice
 
-The channel's news voice, about 20% above its natural speed, saying the script word for word.
+The channel's news voice at about 155 words a minute, saying the script word for word.
