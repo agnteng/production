@@ -198,6 +198,11 @@ def check_shorts() -> None:
     from short_checks import credits
     if "short_checks.credits(" not in (ROOT / "scripts/tts.py").read_text() or not credits("It has 90 days, Reuters reports."):
         fail("shorts", "scripts/tts.py no longer refuses a news script that credits an outlet")
+    from short_checks import tags
+    if "short_checks.tags(" not in (ROOT / "scripts/tts.py").read_text() or not tags("Most pick DeepSeek, the FBI says."):
+        fail("shorts", "scripts/tts.py no longer refuses a sentence that ends on who said it")
+    if tags("The FBI says most hackers use DeepSeek."):
+        fail("shorts", "scripts/short_checks.py refuses a sentence that says who said it first")
     if "short_checks.crowded(" not in (ROOT / "scripts/news_short.py").read_text():
         fail("shorts", "scripts/news_short.py no longer checks the figures on screen")
     from short_checks import crowded, figures
