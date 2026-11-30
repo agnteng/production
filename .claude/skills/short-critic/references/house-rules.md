@@ -117,7 +117,9 @@ newsreader would read:
 - Who said it comes before what they said, the subject is said, and the verbs are everyday: "The FBI says most
   hackers use DeepSeek", never "Most pick DeepSeek, the FBI says." A hook may say the claim first and whose it is
   in the next sentence. `tts.py` refuses the tags it knows.
-- A claim comes with its why when the sources give one, in the same sentence or the next ("…, because …").
+- A claim comes with its why when the sources give one, in the same sentence or the next: the mechanism they give,
+  said plainly ("because it's cheap and showed no guardrails", not "because it didn't refuse").
+- A thing gets the verb that fits it: a tool is used ("most hackers using ARTEX", not "on ARTEX").
 
 Read like news: "With DeepSeek's guardrails, the rate fell to 12%. The April version was at 1%. The August update
 made it worse." Said like him: "Even with DeepSeek's own guardrails on, it still did it 12% of the time, and the
