@@ -5,7 +5,7 @@
 """The house-rule checks every Short runs (short-critic/references/house-rules.md, "Checked on every build").
 
 talk_clip.py and news_short.py call these after building the page (clipping, holds) and after rendering (legibility,
-voice); tts.py checks a news script for stand-ins before voicing it. Each returns a list of problems; empty means the
+voice); tts.py checks a news script before voicing it. Each returns a list of problems; empty means the
 check passed.
 
     uv run scripts/short_checks.py voice <voice.mp3|wav> <script.txt>    the voice says exactly the script
@@ -100,16 +100,28 @@ STAND_INS = re.compile(r"""
   | (?:^|(?<=[,;:.!?]\s)|(?<=\b[Ii]ts\s)|(?<=\b[Tt]heir\s)|(?<=\band\s))[Rr]ival\s[A-Z][\w.&-]*   # rival Amazon, not "can rival"
   | (?<!\bof\s)\bAmerica['’]s\s[A-Z][\w.&-]*                                   # America's FCC, not Bank of America's
 """, re.X)
-OUTLETS = (r"Reuters|Bloomberg(?: News)?|the Financial Times|the FT|The Information|the Wall Street Journal|the WSJ|"
-           r"the New York Times|the Washington Post|the Associated Press|the AP|CNBC|Axios|TechCrunch|The Verge|Semafor|"
-           r"Nikkei|Fortune|Forbes|Business Insider|NBC News|CNN|the BBC|the Guardian|Wired|Politico|Yahoo Finance|"
-           r"MarketWatch|Barron's|The Economist")
+OUTLETS = (r"Reuters|Bloomberg(?: News)?|[Tt]he Financial Times|[Tt]he FT|[Tt]he Information|[Tt]he Wall Street Journal|"
+           r"[Tt]he WSJ|[Tt]he New York Times|[Tt]he Washington Post|[Tt]he Associated Press|[Tt]he AP|CNBC|Axios|"
+           r"TechCrunch|[Tt]he Verge|Semafor|Nikkei|Fortune|Forbes|Business Insider|NBC News|CNN|[Tt]he BBC|[Tt]he Guardian|"
+           r"Wired|Politico|Yahoo Finance|MarketWatch|Barron's|[Tt]he Economist")
 CREDITS = re.compile(rf"\b(?:[Aa]ccording to (?:{OUTLETS})|(?:{OUTLETS}) (?:reports|reported|says|said|writes|wrote|found|learned))\b")
+
+
+SAYER = r"(?:(?:[Tt]he\s)?(?:[A-Z][\w.&'’-]*\s(?:and\s)?){1,4}|(?:he|she|it|they|researchers|experts|analysts|officials)\s|the\s(?:company|firm|lab|agency)\s)"
+WHEN = r"(?:\s(?:on\s[A-Z]\w*|today|yesterday|(?:on\s)?(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day))?"
+TAGS = re.compile(rf",[\"”]?\s{SAYER}(?:says|say|said|reports|reported|claims|claimed|told\s(?:\w+\s){{0,2}}\w+){WHEN}(?:[.!?]|,\s)"
+                  rf"|,[\"”]?\s(?:says|said)\s(?:[Tt]he\s)?[A-Z][\w.&'’-]*(?:\s[A-Z][\w.&'’-]*){{0,3}}(?:[.!?]|,\s)"
+                  rf"|,\s(?:per|according\sto)\s(?:the\s)?[A-Z][\w.&'’-]*(?:\s[A-Z][\w.&'’-]*){{0,3}}[.!?]")
 
 
 def stand_ins(text: str) -> list[str]:
     """Each stand-in for a name, or empty label on one, in a news script (house rules, News Shorts)."""
     return STAND_INS.findall(" ".join(text.split()))
+
+
+def tags(text: str) -> list[str]:
+    """Each "…, the FBI says." tag a news script ends a sentence on: who said it comes first (house rules)."""
+    return TAGS.findall(" ".join(text.split()))
 
 
 def credits(text: str) -> list[str]:

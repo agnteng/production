@@ -114,6 +114,10 @@ newsreader would read:
   ("Anthropic makes Claude, an AI" is out). Someone from outside AI gets one, in passing ("Brendan Carr, who runs
   the FCC").
 - Whole sentences, the way he would say them; no headline stingers ("Each one a data center.").
+- Who said it comes before what they said, the subject is said, and the verbs are everyday: "The FBI says most
+  hackers use DeepSeek", never "Most pick DeepSeek, the FBI says." A hook may say the claim first and whose it is
+  in the next sentence. `tts.py` refuses the tags it knows.
+- A claim comes with its why when the sources give one, in the same sentence or the next ("…, because …").
 
 Read like news: "With DeepSeek's guardrails, the rate fell to 12%. The April version was at 1%. The August update
 made it worse." Said like him: "Even with DeepSeek's own guardrails on, it still did it 12% of the time, and the

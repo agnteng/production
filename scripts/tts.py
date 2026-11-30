@@ -7,12 +7,12 @@
     mise exec -- uv run scripts/tts.py <dir>             script.txt -> voice.mp3 + words.json
     mise exec -- uv run scripts/tts.py <dir> --speed 1.1
 
-Reads `<dir>/script.txt`, refused before any take if it stands in for a name or credits an outlet (house rules,
-News Shorts). ElevenLabs reads it with the channel's news voice (NEWS_VOICE_ID, ELEVENLABS_API_KEY in the
-environment or .env). Each take is transcribed (OpenRouter) and compared with the script word for word; a take that
-drops, adds or swaps a word is recorded again, up to four times (house rules: the voice says exactly the script).
-The kept take is sped up (default 1.07, about 155 words a minute for the news voice; pitch kept). `words.json` holds
-the script's words with rough times; news_short.py times them exactly by forced alignment of voice.mp3 (ADR 0006).
+Reads `<dir>/script.txt`, refused before any take if `short_checks` finds a house-rule breach (News Shorts).
+ElevenLabs reads it with the channel's news voice (NEWS_VOICE_ID, ELEVENLABS_API_KEY in the environment or .env).
+Each take is transcribed (OpenRouter) and compared with the script word for word; a take that drops, adds or swaps
+a word is recorded again, up to four times (house rules: the voice says exactly the script). The kept take is sped
+up (default 1.07, about 155 words a minute for the news voice; pitch kept). `words.json` holds the script's words
+with rough times; news_short.py times them exactly by forced alignment of voice.mp3 (ADR 0006).
 """
 from __future__ import annotations
 
@@ -56,6 +56,10 @@ def main() -> None:
     if found := short_checks.credits(text):
         die("the script credits an outlet (house rules, News Shorts): " + "; ".join(f'"{s}"' for s in found)
             + ". Say who did or said it instead, then run this again")
+    if found := short_checks.tags(text):
+        die("the script tags who said it on after the claim (house rules, News Shorts): " + "; ".join(f'"{s}"' for s in found)
+            + '. Say who said it first ("The FBI says most hackers use DeepSeek"; a quote: Trump says, "We want …"), then'
+            + " run this again")
     raw = d / "voice-raw.mp3"
     for take in range(1, TAKES + 1):
         raw.write_bytes(record(text))
